@@ -1,2 +1,1 @@
 # Sugg catalog v1
-d35ce9cc41d4e7a1e759502c489496eff65706c5765e49cf35c32a5ea28735f3  sugg-catalog-test.xml

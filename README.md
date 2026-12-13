@@ -6,7 +6,7 @@ A collection of custom Docker application templates, icons, and deployment confi
 
 ## Available applications
 
-**Sugg-Catalog-Test** uses Docker’s hello-world image. Search for it in Apps after syncing. Installation is optional. The container prints a greeting and exits.
+No applications have been released yet. An empty sync is expected until the first template is published.
 
 ## Publishing a template
 
