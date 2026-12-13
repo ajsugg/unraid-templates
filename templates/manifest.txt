@@ -1,1 +1,2 @@
 # Sugg catalog v1
+e937f9c6fc614c18c8f9646c752491fffd489a5ef8dc1f32304f6961ecb3ef03  tilted-studio.xml

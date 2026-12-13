@@ -6,7 +6,7 @@ A collection of custom Docker application templates, icons, and deployment confi
 
 ## Available applications
 
-No applications have been released yet. An empty sync is expected until the first template is published.
+**Tilted-Studio** · Private dashboard preview. Authenticate to GHCR on Unraid before installing. Use on a trusted LAN only. Default port 8787.
 
 ## Publishing a template
 
