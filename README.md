@@ -8,6 +8,8 @@ A collection of custom Docker application templates, icons, and deployment confi
 
 **Tilted-Studio** · Private dashboard preview. Authenticate to GHCR on Unraid before installing. Use on a trusted LAN only. Default port 8787.
 
+**mcp-server** and **mcp-tunnel-client** · Private modular MCP gateway and OpenAI outbound-only tunnel companion. [Installation instructions](docs/mcp-server.md).
+
 ## Publishing a template
 
 1. Add a Docker XML file under `templates/` using a simple filename such as `tilted-studio.xml`. Store optional artwork under `icons/`. Use public URLs for icons.
