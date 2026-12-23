@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>Tilted-Studio-Proofs</Name>
+  <Repository>ghcr.io/ajsugg/tilted-studio-proofs:stable</Repository>
+  <Network>proofs-private</Network>
+  <Privileged>false</Privileged>
+  <Overview>Customer proof page for Tilted Studio. Create the proofs-private Docker network and the data folder before installing. Customers reach port 8090 through a tunnel container on the same network. Port 8090 is deliberately not published here. Port 8091 is for Studio on your LAN only. Never forward it or add it to a tunnel.</Overview>
+  <Category>Tools:</Category>
+  <ExtraParams>--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --memory 512m --pids-limit 128</ExtraParams>
+  <Config Name="Studio connection (LAN only)" Target="8091" Default="8091" Mode="tcp" Description="Private port Studio uses to send proofs and collect answers. Never expose it to the internet." Type="Port" Display="always" Required="true" Mask="false">8091</Config>
+  <Config Name="Proof storage" Target="/data" Default="/mnt/ssd_pool/docker/appdata/tilted-studio-proofs" Mode="rw" Description="Dedicated folder owned by UID 99 and GID 100. Never use Studio's own folder." Type="Path" Display="always" Required="true" Mask="false">/mnt/ssd_pool/docker/appdata/tilted-studio-proofs</Config>
+  <Config Name="Shared secret" Target="PORTAL_SECRET" Default="" Mode="" Description="Copy from Studio: Customer proofs, Proof page setup, Create secret. Enter it only in Unraid, never in Git or chat." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Public host name" Target="PORTAL_HOST" Default="" Mode="" Description="Name customers open, without https:// or a slash. Example: proofs.example.com" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Traffic comes through Cloudflare" Target="TRUST_CLOUDFLARE" Default="1|0" Mode="" Description="Keep 1 when Cloudflare Tunnel is the only way in, so request limits apply to each visitor. Use 0 for any other setup." Type="Variable" Display="always" Required="true" Mask="false">1</Config>
+</Container>
