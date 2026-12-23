@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>mcp-tunnel-client</Name>
+  <Repository>ghcr.io/openai/tunnel-client:latest</Repository>
+  <Network>mcp-private</Network>
+  <Privileged>false</Privileged>
+  <Overview>Official OpenAI Secure MCP Tunnel companion. Install mcp-server first on the mcp-private Docker network. Opens outbound HTTPS only. Never publish ports. Create a private tunnel in your OpenAI Platform workspace and use a restricted key. Pin a verified image release after setup.</Overview>
+  <Category>Tools:</Category>
+  <Config Name="Tunnel ID" Target="CONTROL_PLANE_TUNNEL_ID" Default="" Mode="" Description="Tunnel ID from OpenAI Platform, scoped to your ChatGPT workspace." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Tunnel runtime key" Target="CONTROL_PLANE_API_KEY" Default="" Mode="" Description="Restricted OpenAI runtime API key. Enter locally, never in Git or chat. Visible to Docker administrators." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="MCP endpoint" Target="MCP_SERVER_URL" Default="http://mcp-server:8765/mcp" Mode="" Description="Private Docker DNS name; leave unchanged if container name is mcp-server." Type="Variable" Display="always" Required="true" Mask="false">http://mcp-server:8765/mcp</Config>
+  <Config Name="Log level" Target="LOG_LEVEL" Default="info" Mode="" Description="Tunnel diagnostic logging." Type="Variable" Display="advanced" Required="true" Mask="false">info</Config>
+  <Config Name="Log format" Target="LOG_FORMAT" Default="json" Mode="" Description="Structured logs." Type="Variable" Display="advanced" Required="true" Mask="false">json</Config>
+</Container>
