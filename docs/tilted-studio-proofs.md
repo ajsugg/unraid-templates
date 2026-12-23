@@ -19,6 +19,8 @@ This container shows customers their proofs. Studio stays private. You need Stud
 7. Put your `cloudflared` container on `proofs-private`. Send the public host name to `http://Tilted-Studio-Proofs:8090`.
 8. Switch the proof page on in Studio. Test one proof from a phone on cellular data before sending a customer link.
 
+Docker's separation does not stop this container from opening connections to your LAN. The code never does, but a hacked container could try. If your router can filter by address, give the container its own address and block it from starting connections to your LAN, including Studio. Allow replies to Studio's connections.
+
 Never forward port 8091, add it to a tunnel, or put Studio itself on the tunnel.
 
 If **Test connection** fails and Studio has its own LAN address, turn on **Host access to custom networks** in Docker settings. If the container stops right away, check its log. The usual causes are a missing secret or host name, or a data folder not owned by 99:100.
