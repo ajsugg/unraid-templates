@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>mcp-server</Name>
+  <Repository>ghcr.io/ajsugg/mcp-server:stable</Repository>
+  <Network>mcp-private</Network>
+  <Privileged>false</Privileged>
+  <Overview>Private modular MCP gateway for ChatGPT. Create the dedicated mcp-private Docker network before installation and authenticate to private GHCR. No host ports are exposed. Pair with mcp-tunnel-client. Pinterest OAuth and quotas persist in appdata. Never expose this service to the public internet.</Overview>
+  <Category>Tools:</Category>
+  <ExtraParams>--cap-drop=ALL --security-opt=no-new-privileges:true --read-only --tmpfs /tmp</ExtraParams>
+  <Config Name="MCP state" Target="/data" Default="/mnt/ssd_pool/docker/appdata/mcp-server" Mode="rw" Description="Persistent private appdata; directory must be writable by UID 10001 and GID 10001. Contains credentials; keep it private." Type="Path" Display="always" Required="true" Mask="false">/mnt/ssd_pool/docker/appdata/mcp-server</Config>
+  <Config Name="Enabled connectors" Target="MCP_CONNECTORS" Default="pinterest" Mode="" Description="Comma-separated connectors included in the image." Type="Variable" Display="always" Required="true" Mask="false">pinterest</Config>
+  <Config Name="Pinterest environment" Target="PINTEREST_ENV" Default="production|sandbox" Mode="" Description="Production for live-account reads and inactive ad creation; sandbox for testing only." Type="Variable" Display="always" Required="true" Mask="false">production</Config>
+  <Config Name="Inactive ad creation" Target="PINTEREST_ENABLE_PAUSED_ADS" Default="1|0" Mode="" Description="1 allows approved draft or paused ad creation; never activates ads. 0 is read-only." Type="Variable" Display="always" Required="true" Mask="false">1</Config>
+  <Config Name="Organic creation" Target="PINTEREST_ENABLE_ORGANIC_WRITES" Default="0|1" Mode="" Description="Disabled by default. Trial-created Pins and boards are creator-only." Type="Variable" Display="advanced" Required="true" Mask="false">0</Config>
+</Container>
